@@ -1143,6 +1143,10 @@ function renderTelegramStatus(){
   if(telegramStatusRow.connected&&!stale){
     setClass('tg-ok');
     setText('✅ מחובר לטלגרם, מחכה לדיווחים! 🚀');
+  } else if(telegramStatusRow.connected&&ageMs>60*60*1000){
+    // מעל שעה בלי דופק = הוורקר כנראה מת (לא סתם שקט) — אדום
+    setClass('tg-down');
+    setText('🔴 הוורקר לא מגיב — מעל שעה');
   } else if(telegramStatusRow.connected&&stale){
     setClass('tg-stale');
     setText('⚠️ אין תגובה מטלגרם כמה דקות');
