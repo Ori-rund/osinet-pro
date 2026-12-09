@@ -25,6 +25,10 @@ logging.basicConfig(
     format="%(asctime)s %(levelname)-7s %(name)-9s %(message)s",
     datefmt="%H:%M:%S",
 )
+# httpx ב-INFO מדפיס את כתובת הבקשה המלאה — ובקריאות ל-Gemini המפתח
+# נמצא ב-query string, כלומר דלף ללוגים של Railway. מורידים ל-WARNING.
+for _noisy in ("httpx", "httpcore"):
+    logging.getLogger(_noisy).setLevel(logging.WARNING)
 log = logging.getLogger("main")
 
 
