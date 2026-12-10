@@ -520,8 +520,9 @@ def _call_gemini_api(text: str, timeout: float = 20.0, system_prompt: str = None
         response = httpx.post(
             GEMINI_URL,
             timeout=timeout,
-            params={"key": GEMINI_API_KEY},
-            headers={"content-type": "application/json"},
+            # המפתח בכותרת ולא ב-query string: אחרת הוא מופיע בכתובת
+            # שבהודעת השגיאה של httpx ונכתב ללוגים של Railway.
+            headers={"content-type": "application/json", "x-goog-api-key": GEMINI_API_KEY},
             json={
                 "contents": [{"parts": [{"text": text[:2000]}]}],
                 "systemInstruction": {"parts": [{"text": system_prompt or SYSTEM_PROMPT}]},
